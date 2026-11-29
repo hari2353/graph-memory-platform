@@ -268,6 +268,12 @@ scale a multi-tenant graph store.
 structured prompt context (entities, relations, facts) instead of a flat
 episode dump, so prompts carry organized knowledge.
 
+## Palantir-style ontology (operational digital twin)
+
+`graph_memory.ontology` now includes typed objects, interfaces for
+polymorphism, governed actions with validation + writeback + audit trail,
+alongside the KG context assembler.
+
 ## Cost posture (SPEC §12)
 
 7,000 tenants × 50k events/day ≈ 350M events/day ~1KB → **1.07 TB/mo
