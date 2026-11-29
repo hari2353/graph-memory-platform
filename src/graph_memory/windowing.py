@@ -6,18 +6,20 @@ deterministic, no stream processor dependency.
 
 from __future__ import annotations
 
+from typing import Any
+
 
 def tumbling_windows(
-    events: list[dict], window_size: float, *, time_key: str = "ts"
-) -> list[list[dict]]:
+    events: list[Any], window_size: float, *, time_key: str = "ts"
+) -> list[list[Any]]:
     """Partition events into non-overlapping windows of ``window_size``."""
     if window_size <= 0:
         raise ValueError("window_size must be > 0")
     if not events:
         return []
     ordered = sorted(events, key=lambda e: e[time_key])
-    windows: list[list[dict]] = []
-    current: list[dict] = []
+    windows: list[list[Any]] = []
+    current: list[Any] = []
     window_start = ordered[0][time_key]
     for event in ordered:
         ts = event[time_key]
@@ -33,7 +35,7 @@ def tumbling_windows(
     return windows
 
 
-def sliding_window_count(events: list[dict], window_size: float, *, time_key: str = "ts") -> int:
+def sliding_window_count(events: list[Any], window_size: float, *, time_key: str = "ts") -> int:
     """Max number of events in any sliding window of ``window_size``."""
     if window_size <= 0:
         raise ValueError("window_size must be > 0")
