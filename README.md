@@ -274,6 +274,13 @@ episode dump, so prompts carry organized knowledge.
 polymorphism, governed actions with validation + writeback + audit trail,
 alongside the KG context assembler.
 
+## Self-learning ontology (Palantir + cognitive architecture)
+
+`graph_memory.self_learning.SelfLearningOntology` learns recursively:
+observe facts, infer relations from co-occurrence, consolidate duplicates,
+reflect on accumulated knowledge, and build prompt context. The ontology
+grows and refines itself as more observations arrive.
+
 ## Cost posture (SPEC §12)
 
 7,000 tenants × 50k events/day ≈ 350M events/day ~1KB → **1.07 TB/mo
