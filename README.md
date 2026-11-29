@@ -262,6 +262,12 @@ version order, duplicate-version rejection, gap and checksum-drift validation.
 (capacity-aware pod assignment) and `failover` (replication lag decision) help
 scale a multi-tenant graph store.
 
+## Ontology-based prompt context (KG practice cross-pollination)
+
+`graph_memory.ontology` defines entity/relation types and assembles a
+structured prompt context (entities, relations, facts) instead of a flat
+episode dump, so prompts carry organized knowledge.
+
 ## Cost posture (SPEC §12)
 
 7,000 tenants × 50k events/day ≈ 350M events/day ~1KB → **1.07 TB/mo
