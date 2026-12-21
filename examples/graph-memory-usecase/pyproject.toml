@@ -1,0 +1,57 @@
+[project]
+name = "graph-memory-usecase"
+version = "0.1.0"
+description = "Real-application proof for graph-memory-platform: signals in, personalized context out, outcomes correlated, the loop closed with visible lift."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+dependencies = [
+    "a2a-sdk>=1.2.3",
+    "fastmcp>=4.1.3",
+    "httpx>=0.27",
+]
+
+[project.scripts]
+demo = "tutor_demo.demo:main"
+whole-loop = "tutor_demo.wholeloop:main"
+tutor-agent = "tutor_demo.agent_server:main"
+tutor-mcp = "tutor_demo.agent_server:mcp_main"
+conversation = "tutor_demo.conversation:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/tutor_demo"]
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "mypy>=1.13",
+    "ruff>=0.8",
+    "starlette>=0.45",
+    "uvicorn>=0.31",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+markers = [
+    "live: requires the deployed platform (ClickHouse + checkout); skips with a hint when missing",
+]
+
+[tool.mypy]
+strict = true
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP", "B", "C4", "SIM", "T20", "PL", "RUF"]
+per-file-ignores = { "tests/*" = ["PLR2004"], "src/tutor_demo/demo.py" = ["T201"], "src/tutor_demo/wholeloop.py" = ["T201"], "src/tutor_demo/deployed.py" = ["T201"], "src/tutor_demo/story.py" = ["T201"], "src/tutor_demo/agent_server.py" = ["T201"], "src/tutor_demo/conversation.py" = ["T201"] }
+# 6: envelope(event_id, type, user, data, at_ms, source) and the demo's phase calls
+[tool.ruff.lint.pylint]
+max-args = 6
+max-positional-args = 6
