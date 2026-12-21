@@ -281,6 +281,18 @@ observe facts, infer relations from co-occurrence, consolidate duplicates,
 reflect on accumulated knowledge, and build prompt context. The ontology
 grows and refines itself as more observations arrive.
 
+## FalkorDB graph gateway (cross-pollination)
+
+`graph_memory.projector.gateway_falkor.FalkorGraphGateway` is a third
+`GraphGateway` adapter (optional `falkor` extra): same protocol, shared
+visibility predicates and staging semantics as the in-memory/ClickHouse
+adapters, Cypher storage in FalkorDB (`MemNode`/`MemUser`/`OBSERVED`/
+`MemForget`). Parity is proven against the in-memory gateway in
+`tests/integration/test_gateway_falkor_live.py` (`-m falkor`, env
+`FALKORDB_HOST`/`FALKORDB_PORT`, skipped when no server answers).
+Publish atomicity on rebuild is weaker than the ClickHouse EXCHANGE —
+documented in the module docstring.
+
 ## Cost posture (SPEC §12)
 
 7,000 tenants × 50k events/day ≈ 350M events/day ~1KB → **1.07 TB/mo

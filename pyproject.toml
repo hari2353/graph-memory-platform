@@ -19,6 +19,7 @@ dependencies = [
 
 [project.optional-dependencies]
 embedded = ["chdb>=1.3; sys_platform != 'win32'"]
+falkor = ["falkordb>=1.0"]
 
 [dependency-groups]
 dev = [
@@ -42,6 +43,11 @@ strict = true
 plugins = ["pydantic.mypy"]
 python_version = "3.12"
 
+[[tool.mypy.overrides]]
+module = "falkordb"
+ignore_missing_imports = true
+follow_imports = "skip"
+
 [tool.pytest.ini_options]
 addopts = "-q"
 # a stray self-copy of the repo (graph-memory-platform/graph-memory-platform)
@@ -50,6 +56,7 @@ addopts = "-q"
 norecursedirs = [".venv", "graph-memory-platform", "*.egg-info", "build", "dist", "examples"]
 markers = [
     "live: requires a real ClickHouse + ClickGraph server (skipped by default)",
+    "falkor: requires a real FalkorDB server at FALKORDB_HOST:FALKORDB_PORT (skipped when unreachable)",
 ]
 asyncio_mode = "auto"
 
