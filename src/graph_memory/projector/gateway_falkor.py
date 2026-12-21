@@ -96,8 +96,12 @@ def _parse_dt(value: Any) -> datetime:
     return datetime.fromisoformat(str(value))
 
 
-class FalkorGraphGateway:  # pragma: no cover - live-tier only; covered by tests/integration/test_gateway_falkor_live.py when FalkorDB is present
-    """GraphGateway over FalkorDB; see module docstring for storage model."""
+class FalkorGraphGateway:  # pragma: no cover - live-tier only (see docstring)
+    """GraphGateway over FalkorDB; see module docstring for storage model.
+
+    Coverage: excluded from the offline gate by the pragma above; exercised
+    by tests/integration/test_gateway_falkor_live.py when FalkorDB is up.
+    """
 
     def __init__(self, graph: _FalkorGraph) -> None:
         self._graph = graph
